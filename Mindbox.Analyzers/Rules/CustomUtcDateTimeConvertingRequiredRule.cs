@@ -11,12 +11,13 @@ public class CustomUtcDateTimeConvertingRequiredRule : AnalyzerRule, ITreeAnalyz
 	public CustomUtcDateTimeConvertingRequiredRule()
 		: base(
 			ruleId: "Mindbox1010",
-			title: "Date and time must be converted with an explicit time zone",
-			messageFormat: "ToLocalTime and ToUniversalTime use the server's time zone; " +
-				"convert with the time zone of the project or the user",
-			description: "ToLocalTime and ToUniversalTime convert with the time zone of the server, " +
-				"which differs from the time zone of the project or the user. " +
-				"Convert date and time with an explicit time zone instead.")
+			title: "Date and time must not be converted with the server's time zone",
+			messageFormat: "ToLocalTime and ToUniversalTime can depend on the server's time zone; " +
+				"use UTC or convert with an explicit time zone, such as the project's or the customer's",
+			description: "ToLocalTime and ToUniversalTime of DateTime convert with the time zone of the server, " +
+				"which differs from the time zone of the project or the customer. " +
+				"Keep instants in UTC (DateTimeOffset.UtcDateTime, DateTimeKind.Utc) " +
+				"and convert to local time only with an explicit time zone.")
 	{
 	}
 
