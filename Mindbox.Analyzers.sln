@@ -8,10 +8,13 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mindbox.Analyzers.Tests", "Mindbox.Analyzers.Tests\Mindbox.Analyzers.Tests.csproj", "{0A89CA22-D3D9-4CA9-AFDB-5A0ED1D6AEA5}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Files", "Solution Files", "{9E385A18-FC7F-452D-9569-8E01226034F8}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.props = Directory.Build.props
+		Directory.Packages.props = Directory.Packages.props
+		nuget.config = nuget.config
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mindbox.Analyzers.ConsoleApplication", "Mindbox.Analyzers.ConsoleApplication\Mindbox.Analyzers.ConsoleApplication.csproj", "{A9C530C3-299A-43A2-B414-B2F2C3CF58F7}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mindbox.Analyzers.Tests.Framework", "Mindbox.Analyzers.Tests.Framework\Mindbox.Analyzers.Tests.Framework.csproj", "{3DE950D4-E97C-40BA-A854-69EECA185F5B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,10 +34,6 @@ Global
 		{A9C530C3-299A-43A2-B414-B2F2C3CF58F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A9C530C3-299A-43A2-B414-B2F2C3CF58F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A9C530C3-299A-43A2-B414-B2F2C3CF58F7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{3DE950D4-E97C-40BA-A854-69EECA185F5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {3DE950D4-E97C-40BA-A854-69EECA185F5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {3DE950D4-E97C-40BA-A854-69EECA185F5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {3DE950D4-E97C-40BA-A854-69EECA185F5B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

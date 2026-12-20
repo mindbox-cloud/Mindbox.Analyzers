@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Microsoft.Build.Locator;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
@@ -21,11 +20,11 @@ internal class Program
 
 		workspace.LoadMetadataForReferencedProjects = true;
 
-		workspace.WorkspaceFailed += (sender, eventArgs) =>
+		workspace.RegisterWorkspaceFailedHandler(eventArgs =>
 		{
 			Console.Error.WriteLine($"{eventArgs.Diagnostic.Kind}: {eventArgs.Diagnostic.Message}");
 			Console.Error.WriteLine();
-		};
+		});
 
 #pragma warning disable VSTHRD002 // Avoid problematic synchronous waits
 		var originalSolution = workspace.OpenSolutionAsync(SolutionPath).Result;
@@ -53,7 +52,7 @@ internal class Program
 			var compilation = project.GetCompilationAsync().Result;
 #pragma warning restore VSTHRD002 // Avoid problematic synchronous waits
 			if (compilation == null) continue;
-			var compilationWithAnalyzers = compilation.WithAnalyzers(ImmutableArray.Create(analyzer));
+			var compilationWithAnalyzers = compilation.WithAnalyzers([analyzer]);
 #pragma warning disable VSTHRD002 // Avoid problematic synchronous waits
 			var diags = compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync().Result;
 #pragma warning restore VSTHRD002 // Avoid problematic synchronous waits
