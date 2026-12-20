@@ -11,9 +11,12 @@ public class CustomUtcDateTimeConvertingRequiredRule : AnalyzerRule, ITreeAnalyz
 	public CustomUtcDateTimeConvertingRequiredRule()
 		: base(
 			ruleId: "Mindbox1010",
-			title: "TimeZoneHistory should be used for converting time and date",
-			messageFormat: "You cannot use ToLocalTime and ToUniversalTime, use TimeZoneHistory instead",
-			description: "You cannot use ToLocalTime and ToUniversalTime, use TimeZoneHistory instead")
+			title: "Date and time must be converted with an explicit time zone",
+			messageFormat: "ToLocalTime and ToUniversalTime use the server's time zone; " +
+				"convert with the time zone of the project or the user",
+			description: "ToLocalTime and ToUniversalTime convert with the time zone of the server, " +
+				"which differs from the time zone of the project or the user. " +
+				"Convert date and time with an explicit time zone instead.")
 	{
 	}
 
