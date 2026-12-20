@@ -17,7 +17,6 @@
     <PackageVersion>$(VersionMajor).$(VersionMinor).$(BuildNumber)$(VersionTag)</PackageVersion>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Задаёт минимальную версию компилятора у потребителей: не поднимать вслед за Directory.Packages.props -->
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="4.3.0" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="4.3.0" PrivateAssets="all" />
     <PackageReference Update="NETStandard.Library" PrivateAssets="all" />
