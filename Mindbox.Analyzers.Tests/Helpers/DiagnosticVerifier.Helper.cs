@@ -4,7 +4,6 @@ using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
@@ -63,7 +62,7 @@ public abstract partial class DiagnosticVerifier
 		foreach (var project in projects)
 		{
 #pragma warning disable VSTHRD002 // Avoid problematic synchronous waits
-			var compilationWithAnalyzers = project.GetCompilationAsync().Result.WithAnalyzers(ImmutableArray.Create(analyzer));
+			var compilationWithAnalyzers = project.GetCompilationAsync().Result.WithAnalyzers([analyzer]);
 			var diags = compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync().Result;
 #pragma warning restore VSTHRD002 // Avoid problematic synchronous waits
 			foreach (var diag in diags)

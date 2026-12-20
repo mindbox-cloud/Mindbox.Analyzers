@@ -112,7 +112,7 @@ public abstract partial class CodeFixVerifier : DiagnosticVerifier
 				newCompilerDiagnostics = GetNewDiagnostics(compilerDiagnostics, GetCompilerDiagnostics(document));
 
 #pragma warning disable VSTHRD002 // Avoid problematic synchronous waits
-				Assert.IsTrue(false,
+				Assert.Fail(
 					string.Format("Fix introduced new compiler diagnostics:\r\n{0}\r\n\r\nNew document:\r\n{1}\r\n",
 						string.Join("\r\n", newCompilerDiagnostics.Select(d => d.ToString())),
 						document.GetSyntaxRootAsync().Result.ToFullString()));

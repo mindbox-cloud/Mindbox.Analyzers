@@ -35,19 +35,10 @@ public readonly struct DiagnosticResultLocation
 /// </summary>
 public struct DiagnosticResult
 {
-	private DiagnosticResultLocation[] _locations;
-
 	public DiagnosticResultLocation[] Locations
 	{
-		get
-		{
-			return _locations ??= Array.Empty<DiagnosticResultLocation>();
-		}
-
-		set
-		{
-			_locations = value;
-		}
+		get => field ??= [];
+		set;
 	}
 
 	public DiagnosticSeverity Severity { get; set; }
